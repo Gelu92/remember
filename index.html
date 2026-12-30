@@ -14,9 +14,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1526);--ink:light-dark(#14203a,#eaf0fb);--soft:light-dark(#53607a,#a5b3cd);--line:light-dark(#dbe1ec,#26344f);--blue:light-dark(#173f7a,#12305f);--link:light-dark(#173f7a,#9cc0ff);--late:light-dark(#b23a00,#ffa570);--acc:#ff8f3f;--field:light-dark(#f1f4f9,#17233a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:180px}
 h1,h2,p{margin:0}[hidden]{display:none!important}
-button,a.btn{font:600 16px/1.2 Onest,system-ui,sans-serif;min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--link);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button,.btn{font:600 16px/1.2 Onest,system-ui,sans-serif;min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--link);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button.main{background:var(--acc);border-color:var(--acc);color:#2a1200}
 button.plain{border:0;background:none;padding:10px 8px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -48,10 +48,10 @@ body[data-side=out]{--blue:light-dark(#7d2340,#5a1a30);--link:light-dark(#7d2340
 <svg width="112" height="112" viewBox="0 0 120 120" role="img" aria-label="Logo Gelu Inc."><rect x="18" y="18" width="38" height="38" rx="10" fill="#F2F0EA"/><rect class="oro" x="64" y="18" width="38" height="38" rx="10" fill="#D9B65C"/><rect x="18" y="64" width="38" height="38" rx="10" fill="#F2F0EA"/><rect x="65.5" y="65.5" width="35" height="35" rx="9" fill="none" stroke="#F2F0EA" stroke-width="3"/></svg>
 <div class="nome"><span class="gelu">Gelu</span><span class="inc">INC.</span></div><div class="app">R€MEMBER</div></div><div class="barra"><div></div></div></div>
 <script>
-// Schermata di avvio Gelu Inc.: poco più di un secondo, mai oltre 6.
+// Schermata di avvio Gelu Inc.: due secondi e mezzo, mai oltre 6.
 {const t0=Date.now(),a=document.getElementById('avvio');let fatto;
 window.avvioFinito=new Promise(r=>fatto=r);
-window.chiudiAvvio=()=>setTimeout(()=>{if(a.classList.contains('via'))return;a.classList.add('via');fatto();setTimeout(()=>a.remove(),500)},Math.max(0,1300-(Date.now()-t0)));
+window.chiudiAvvio=()=>setTimeout(()=>{if(a.classList.contains('via'))return;a.classList.add('via');fatto();setTimeout(()=>a.remove(),500)},Math.max(0,2500-(Date.now()-t0)));
 setTimeout(window.chiudiAvvio,6000)}
 </script>
 <style>
@@ -60,20 +60,23 @@ header h1{font-size:17px;font-weight:600}
 #tot{font-size:clamp(46px,14vw,68px);font-weight:700;line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums}
 #sub{color:#d5e2f8}
 header button.plain{color:#fff;margin-left:-8px}
-#brand svg{width:46px;height:46px;border-radius:11px;box-shadow:0 0 0 2px #ffffff59}
+#brand>svg{width:46px;height:46px;border-radius:11px;box-shadow:0 0 0 2px #ffffff59}
 #brand span{line-height:1.1}#brand small{display:block;font-size:14px;font-weight:400;color:#d5e2f8;margin-top:3px}
 #brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin-bottom:14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#00000038}
 .seg button{border:0;background:none;color:inherit;padding-inline:6px}.seg button[aria-pressed=true]{background:#fff;color:#14203a}
+#mseg{grid-template-columns:repeat(3,minmax(0,1fr))}#mseg button{font-size:15px;padding-inline:4px}
 #form .seg{background:var(--field)}#form .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+#gear{margin-left:auto;flex:none;width:48px;height:48px;padding:0;border:0;background:#00000038;color:#fff}#gear svg{width:24px;height:24px}
 #seg{margin-bottom:18px}
-#demo,#inst{background:var(--field);padding-block:12px}
-#demo .wrap,#inst .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}
+#demo,#inst,#copy{background:var(--field);padding-block:12px}
+#demo .wrap,#inst .wrap,#copy .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}
+#copy span{flex:1 1 160px}#copy .wrap{flex-wrap:wrap}
 #demo button,#inst button{flex:none}
 </style>
 <header><div class="wrap">
 <button class="plain" id="back" data-a="home" hidden>‹ Tutte le persone</button>
-<p id="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#173f7a"/><circle cx="50" cy="19" r="6" fill="#ffc53d"/><path d="M50 20C31 20 26 35 26 50C26 62 21 66 18 72H82C79 66 74 62 74 50C74 35 69 20 50 20Z" fill="#ffc53d"/><path d="M40 77A10 10 0 0 0 60 77Z" fill="#fff"/><path transform="translate(35 33) scale(.3)" d="M76 24A34 34 0 1 0 76 76M10 42H60M10 58H60" fill="none" stroke="#173f7a" stroke-width="13" stroke-linecap="round"/></svg><span>R€member<small>di Gelu Inc.</small></span></p>
+<p id="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#173f7a"/><circle cx="50" cy="19" r="6" fill="#ffc53d"/><path d="M50 20C31 20 26 35 26 50C26 62 21 66 18 72H82C79 66 74 62 74 50C74 35 69 20 50 20Z" fill="#ffc53d"/><path d="M40 77A10 10 0 0 0 60 77Z" fill="#fff"/><path transform="translate(35 33) scale(.3)" d="M76 24A34 34 0 1 0 76 76M10 42H60M10 58H60" fill="none" stroke="#173f7a" stroke-width="13" stroke-linecap="round"/></svg><span>R€member<small>di Gelu Inc.</small></span><button id="gear" data-a="settings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></p>
 <div class="seg" id="seg"><button data-a="side" data-v="in">Mi devono</button><button data-a="side" data-v="out">Devo io</button></div>
 <h1 id="ttl">Soldi da riavere</h1>
 <p id="tot"></p><p id="sub"></p>
@@ -82,9 +85,15 @@ header button.plain{color:#fff;margin-left:-8px}
 <div id="demo" hidden><div class="wrap"><span>Nomi e cifre di esempio, per provare.</span><button data-a="clear">Parti da zero</button></div></div>
 
 <style>
+#dues{margin-top:18px}#dues h2{font-size:18px;margin-bottom:4px}
+.due{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.due>button{flex:none;padding-inline:12px}
+.due>.go{flex:1;display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;background:none;border-radius:8px;padding:6px 0;color:var(--ink);font-weight:400}
+.due small{display:block;font-size:14px;color:var(--soft)}.due small.late{color:var(--late);font-weight:600}.go>b{font-variant-numeric:tabular-nums;white-space:nowrap}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600}
+.rt{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.rt.ok{color:var(--soft)}.rt.late{color:var(--late)}
 #tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 #tools button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-input{font:16px Onest,system-ui,sans-serif;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+input,select{font:16px Onest,system-ui,sans-serif;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
 #q{flex:1 1 100%}#tools button{flex:1}
 .row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 13px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:15px 0;color:var(--ink);font-weight:400}
 .av{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
@@ -98,13 +107,15 @@ input{font:16px Onest,system-ui,sans-serif;width:100%;min-height:48px;padding:10
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .loan .bar i{background:var(--acc)}
 .pay{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+.loan h3{margin:8px 0 0;font-size:16px}.links+.pay{border-top:1px solid var(--line);padding-top:10px}.pay+.pay{border-top:1px solid var(--line)}
 .links{display:flex;flex-wrap:wrap;gap:4px;margin-left:-8px}
 .empty{text-align:center;padding:52px 12px;color:var(--soft)}.empty b{display:block;color:var(--ink);font-size:21px;margin-bottom:6px}
 </style>
+<div id="copy" hidden><div class="wrap"><span id="ctxt"></span><button data-a="backup">Fai la copia</button><button class="plain" data-a="later">Più tardi</button></div></div>
 <main class="wrap">
+<section id="dues" hidden></section>
 <div id="tools"><input id="q" type="search" placeholder="Cerca una persona" aria-label="Cerca una persona"><button data-a="tab" data-v="open">Aperti</button><button data-a="tab" data-v="done">Saldati</button></div>
 <div id="list"></div>
-<p id="foot" style="text-align:center;margin-top:18px"><button class="plain" data-a="backup">Copia di sicurezza</button><button class="plain" id="lk" data-a="lock">Attiva blocco con impronta</button></p>
 </main>
 
 <style>
@@ -120,7 +131,11 @@ dialog::backdrop{background:#050d1caa}
 #form .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{min-height:44px;padding:8px 14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.two input{padding-inline:8px}
+.two input,.two select{padding-inline:8px}
+#sum{font-weight:600}#sum:empty{display:none}label.btn{cursor:pointer}#form label.btn{display:flex;font-size:16px}#form label.btn:focus-within{outline:3px solid var(--acc)}
+#file{position:absolute;opacity:0;width:1px;min-height:1px;height:1px;padding:0}
+.set{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}.set b{font-size:18px}.set p{color:var(--soft);font-size:15px}
+#smsg{font-weight:600}#smsg:empty{display:none}
 #err{color:var(--late);font-weight:600}#err:empty{display:none}
 textarea{font:13px/1.4 monospace;width:100%;height:120px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--field);color:var(--ink)}
 #toast{position:fixed;left:18px;right:18px;bottom:96px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
@@ -155,39 +170,84 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const cents=t=>{t=t.replace(/[€\s]/g,'');
   if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t))t=t.replace(/\./g,'');
   t=t.replace(',','.');return /^\d{1,7}(\.\d{1,2})?$/.test(t)?Math.round(+t*100):0};
+// Rate: si calcolano da importo, numero, prima data e passo (m = mese, w = settimana).
+const step=(f,i,w)=>{const d=D(f);if(w==='w'){d.setDate(d.getDate()+7*i);return iso(d)}
+  const g=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+i);d.setDate(Math.min(g,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
+const rates=l=>{const {n,first,every,skip=[]}=l.plan,a=Math.floor(l.amt/n);let b=back(l);
+  return Array.from({length:n},(_,i)=>{const amt=i===n-1?l.amt-a*(n-1):a,x=Math.min(b,amt);b-=x;return {i:i+1,due:step(first,i+skip.filter(k=>k<=i).length,every),amt,left:amt-x}})};
+const next=l=>l.plan?rates(l).find(x=>x.left>0):null;
+const dl=l=>l.plan?next(l)?.due||'':l.due;
+// Quanto va dato adesso: le rate scadute, oppure la prossima; senza rate, tutto quello che manca.
+const now=l=>{if(!l.plan)return left(l);const o=rates(l).filter(x=>x.left>0),k=o.filter(x=>x.due<today());return (k.length?k:o.slice(0,1)).reduce((s,x)=>s+x.left,0)};
+const okPlan=p=>p===undefined||p&&Number.isInteger(p.n)&&p.n>1&&p.n<=120&&/^\d{4}-\d\d-\d\d$/.test(p.first)&&(p.every==='m'||p.every==='w')&&(p.skip===undefined||Array.isArray(p.skip)&&p.skip.length<=120&&p.skip.every(k=>Number.isInteger(k)&&k>=0&&k<120));
+// In modifica i rinvii restano, se prima data e passo non cambiano.
+const keep=(l,p)=>{const k=l?.plan&&l.plan.first===p.first&&l.plan.every===p.every?(l.plan.skip||[]).filter(x=>x<p.n):[];return k.length?{...p,skip:k}:p};
+const passo=(l,n)=>l.plan.every==='m'?n===1?'1 mese':n+' mesi':n===1?'1 settimana':n+' settimane';
+const okAdds=l=>l.adds===undefined||Array.isArray(l.adds)&&l.adds.length>0&&!l.plan&&l.adds.every(x=>x&&typeof x.id==='string'&&Number.isInteger(x.amt)&&x.amt>0&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&typeof x.note==='string')&&l.adds.reduce((s,x)=>s+x.amt,0)===l.amt;
+const sumUp=l=>{l.amt=l.adds.reduce((s,x)=>s+x.amt,0);l.date=l.adds.map(x=>x.date).sort()[0];l.due='';l.note=''};
 const demo=()=>[
+ {id:'d9',who:'Andrea',amt:18000,date:plus(-48),due:'',note:'',adds:[{id:'a1',amt:10000,date:plus(-48),note:'Spesa'},{id:'a2',amt:8000,date:plus(-20),note:'Assicurazione'}],pays:[{id:'p7',amt:3000,date:plus(-35)},{id:'p8',amt:2000,date:plus(-9)}],demo:1},
+ {id:'d7',who:'Giulia',amt:30000,date:plus(-75),due:'',note:'Telefono nuovo',plan:{n:6,first:plus(-55),every:'m'},pays:[{id:'p4',amt:5000,date:plus(-54)},{id:'p5',amt:5000,date:plus(-24)}],demo:1},
+ {id:'d8',who:'Zio Franco',amt:60000,date:plus(-40),due:'',note:'Riparazione auto',plan:{n:4,first:plus(-27),every:'m'},pays:[{id:'p6',amt:15000,date:plus(-27)}],dir:'out',demo:1},
  {id:'d1',who:'Marco',amt:15000,date:plus(-64),due:plus(-12),note:'Gomme della macchina',pays:[{id:'p1',amt:5000,date:plus(-30)}],demo:1},
  {id:'d2',who:'Zia Carla',amt:8000,date:plus(-20),due:plus(10),note:'Bolletta della luce',pays:[],demo:1},
  {id:'d3',who:'Luca',amt:2000,date:plus(-5),due:'',note:'Pizza',pays:[],demo:1},
  {id:'d4',who:'Marco',amt:3000,date:plus(-8),due:'',note:'Benzina',pays:[],demo:1},
  {id:'d6',who:'Paolo',amt:6000,date:plus(-15),due:plus(5),note:'Cena di gruppo',pays:[{id:'p3',amt:2000,date:plus(-3)}],dir:'out',demo:1},
  {id:'d5',who:'Sara',amt:4000,date:plus(-50),due:'',note:'Regalo di compleanno',pays:[{id:'p2',amt:4000,date:plus(-22)}],demo:1}];
-const valid=a=>Array.isArray(a)&&a.every(l=>l&&typeof l.id==='string'&&typeof l.who==='string'&&l.who&&Number.isInteger(l.amt)&&l.amt>0&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&(l.due===''||/^\d{4}-\d\d-\d\d$/.test(l.due))&&(l.dir===undefined||l.dir==='in'||l.dir==='out')&&typeof l.note==='string'&&Array.isArray(l.pays)&&l.pays.every(p=>p&&typeof p.id==='string'&&Number.isInteger(p.amt)&&/^\d{4}-\d\d-\d\d$/.test(p.date)));
+const valid=a=>Array.isArray(a)&&a.every(l=>l&&typeof l.id==='string'&&typeof l.who==='string'&&l.who&&Number.isInteger(l.amt)&&l.amt>0&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&(l.due===''||/^\d{4}-\d\d-\d\d$/.test(l.due))&&(l.dir===undefined||l.dir==='in'||l.dir==='out')&&typeof l.note==='string'&&okPlan(l.plan)&&Array.isArray(l.pays)&&okAdds(l)&&l.pays.every(p=>p&&typeof p.id==='string'&&Number.isInteger(p.amt)&&/^\d{4}-\d\d-\d\d$/.test(p.date)));
 
 let loans=null,cur=null,tab='open',side='in',sheet=null,old=null,timer,saved=true;
+// Numeri di telefono, per nome in minuscolo. Restano sul telefono, come i prestiti.
+let tel={};const TK=KEY+'-tel',CK=KEY+'-copia',tk=w=>w.trim().toLowerCase();
+const okTel=t=>t&&typeof t==='object'&&!Array.isArray(t)&&Object.values(t).every(n=>/^\d{8,15}$/.test(n));
+const phone=t=>{let n=t.replace(/[^\d+]/g,'');if(n.startsWith('00'))n='+'+n.slice(2);
+  if(n[0]==='+')n=n.slice(1);else if(/^3\d{8,9}$/.test(n)||/^0\d{7,10}$/.test(n))n='39'+n;else if(!/^393\d{8,9}$/.test(n))return '';
+  return /^\d{8,15}$/.test(n)?n:''};
+// Copia: {v,loans,tel}. Le copie della prima versione sono solo l'elenco dei prestiti.
+const pack=()=>JSON.stringify({v:2,loans,tel});
+const unpack=t=>{let x;try{x=JSON.parse(t)}catch{return null}if(Array.isArray(x))x={loans:x,tel:{}};return x&&valid(x.loans)&&okTel(x.tel)?x:null};
+const sign=()=>{let h=0;for(const c of pack())h=(h*31+c.charCodeAt(0))|0;return h};
+let copy={};try{copy=JSON.parse(localStorage.getItem(CK))||{}}catch{}
+const setCopy=o=>{copy={...copy,...o};try{localStorage.setItem(CK,JSON.stringify(copy))}catch{}render()};
+const copied=()=>setCopy({date:today(),sign:sign(),later:''});
 try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x))loans=x}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(loans));saved=true}catch{saved=false}};
+try{const x=JSON.parse(localStorage.getItem(TK));if(okTel(x))tel=x}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(loans));localStorage.setItem(TK,JSON.stringify(tel));saved=true}catch{saved=false}};
 const back=l=>l.pays.reduce((s,p)=>s+p.amt,0), left=l=>l.amt-back(l);
 const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
-const isLate=l=>left(l)>0&&l.due&&l.due<today();
+const isLate=l=>left(l)>0&&!!dl(l)&&dl(l)<today();
 const ago=n=>n<=0?'da oggi':n===1?'da ieri':'da '+n+' giorni';
 const mine=l=>(l.dir||'in')===side, out=()=>side==='out';
+const account=(who,d,no)=>loans.find(l=>l.adds&&!l.demo&&l.id!==no&&(l.dir||'in')===d&&same(l.who,who)&&left(l)>0);
 const people=(ls=loans.filter(mine))=>{const m=new Map();for(const l of ls){const k=l.who.trim().toLowerCase();if(!m.has(k))m.set(k,{who:l.who,ls:[]});m.get(k).ls.push(l)}
   return [...m.values()].map(p=>({...p,left:p.ls.reduce((s,l)=>s+left(l),0),late:p.ls.some(isLate)}))};
-const dueTxt=l=>{const n=-days(l.due);return n<0?'In ritardo di '+(n===-1?'1 giorno':-n+' giorni'):n===0?'Scade oggi':n===1?'Scade domani':'Entro il '+day(l.due)};
-const change=(msg,fn)=>{old=JSON.stringify(loans);fn();save();render();
+const dueTxt=l=>{const t=dueDay(dl(l)),x=next(l);return x?`Rata ${x.i} di ${l.plan.n}: ${t[0].toLowerCase()+t.slice(1)}`:t};
+const dueDay=d=>{const n=-days(d);return n<0?'In ritardo di '+(n===-1?'1 giorno':-n+' giorni'):n===0?'Scade oggi':n===1?'Scade domani':'Entro il '+day(d)};
+const change=(msg,fn)=>{old=pack();fn();save();render();
   $('tmsg').textContent=saved?msg:msg+' Attenzione: qui il salvataggio è bloccato.';$('ub').hidden=false;show()};
 const show=()=>{$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)};
-const note=t=>{$('tmsg').textContent=t;$('ub').hidden=true;show()};
+const note=t=>{if($('smsg'))return $('smsg').textContent=t;$('tmsg').textContent=t;$('ub').hidden=true;show()};
 
 function render(){
   const ps=people(),p=cur&&ps.find(x=>same(x.who,cur));if(!p)cur=null;
   document.body.dataset.side=side;$('brand').hidden=$('seg').hidden=!!p;$('nb').textContent=out()?'Nuovo debito':'Nuovo prestito';
   for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-pressed',b.dataset.v===side);
-  $('back').hidden=!p;$('tools').hidden=!!p;$('foot').hidden=!!p;
+  $('back').hidden=!p;$('tools').hidden=!!p;paintDues(!!p);paintCopy(!!p);
   $('demo').hidden=!loans.some(l=>l.demo);
   for(const b of document.querySelectorAll('[data-a=tab]'))b.setAttribute('aria-pressed',b.dataset.v===tab);
   p?person(p):home(ps);
+}
+let allDues=false;
+function paintDues(hide){
+  const a=loans.filter(l=>left(l)>0&&dl(l)&&days(dl(l))>=-7).sort((x,y)=>dl(x)<dl(y)?-1:1);
+  $('dues').hidden=hide||!a.length||!!$('q').value.trim();
+  $('dues').innerHTML='<h2>Scadenze vicine</h2>'+a.slice(0,allDues?a.length:3).map(l=>`<div class="due"><button class="go" data-a="due" data-v="${esc(l.who)}" data-p="${l.dir||'in'}"><span>${l.dir==='out'?'Devi dare a':'Ti deve dare'} <strong>${esc(l.who)}</strong><small class="${isLate(l)?'late':''}">${dueTxt(l)}</small></span><b>${eur(now(l))}</b></button><button data-a="done" data-v="${esc(l.id)}" aria-label="Segna ${eur(now(l))} di ${esc(l.who)}">${l.plan?rates(l).filter(x=>x.left>0&&x.due<today()).length>1?'Pagate':'Pagata':'Saldato'}</button></div>`).join('')+(a.length>3&&!allDues?`<button class="plain" data-a="alldues">Mostra tutte (${a.length})</button>`:'');
+}
+function paintCopy(hide){
+  const real=loans.some(l=>!l.demo),old=copy.date?days(copy.date):null;
+  $('copy').hidden=hide||!real||copy.sign===sign()||(old!==null&&old<30)||(!!copy.later&&copy.later>today());
+  $('ctxt').textContent=old===null?'Non hai ancora una copia di sicurezza.':`Ultima copia: ${old} giorni fa.`;
 }
 function home(ps){
   const tot=ps.reduce((s,p)=>s+p.left,0),open=ps.filter(p=>p.left>0),late=open.filter(p=>p.late).length;
@@ -197,11 +257,32 @@ function home(ps){
   const show=ps.filter(p=>(tab==='open'?p.left>0:p.left===0)&&p.who.toLowerCase().includes(q)).sort((a,b)=>b.late-a.late||b.left-a.left||a.who.localeCompare(b.who));
   const max=Math.max(1,...show.map(p=>p.left));
   $('list').innerHTML=show.map(p=>{
-    const o=p.ls.filter(l=>left(l)>0),lt=o.filter(isLate).sort((a,b)=>a.due<b.due?-1:1)[0];
-    const first=o.map(l=>l.date).sort()[0],given=p.ls.reduce((s,l)=>s+l.amt,0);
-    return `<button class="row" data-a="open" data-v="${esc(p.who)}"><span class="av">${esc([...p.who.trim()][0].toUpperCase())}</span><span><b>${esc(p.who)}</b><small class="${lt?'late':''}">${lt?dueTxt(lt):first?(out()?'Glieli devi ':'Aspetti ')+ago(days(first)):out()?'Hai restituito tutto':'Ha restituito tutto'}</small></span><span class="eur">${eur(p.left||given)}</span>${p.left?`<span class="bar"><i style="width:${p.left/max*100}%"></i></span>`:''}</button>`}).join('')
+    const o=p.ls.filter(l=>left(l)>0),lt=o.filter(isLate).sort((a,b)=>dl(a)<dl(b)?-1:1)[0];
+    const first=o.filter(l=>!l.plan&&!l.adds).map(l=>l.date).sort()[0],given=p.ls.reduce((s,l)=>s+l.amt,0);
+    return `<button class="row" data-a="open" data-v="${esc(p.who)}"><span class="av">${esc([...p.who.trim()][0].toUpperCase())}</span><span><b>${esc(p.who)}</b><small class="${lt?'late':''}">${lt?dueTxt(lt):o.length&&o.every(l=>l.plan)?rateTxt(o):o.length&&o.every(l=>l.adds)?`Un po’ alla volta: ${eur(o.reduce((s,l)=>s+back(l),0))} su ${eur(o.reduce((s,l)=>s+l.amt,0))}`:o.length&&o.every(l=>l.plan||l.adds)?`${o.length} prestiti aperti`:first?(out()?'Glieli devi ':'Aspetti ')+ago(days(first)):out()?'Hai restituito tutto':'Ha restituito tutto'}</small></span><span class="eur">${eur(p.left||given)}</span>${!p.left?'':o.every(l=>l.plan||l.adds)?`<span class="bar"><i style="background:var(--acc);width:${o.reduce((s,l)=>s+back(l),0)/o.reduce((s,l)=>s+l.amt,0)*100}%"></i></span>`:`<span class="bar"><i style="width:${p.left/max*100}%"></i></span>`}</button>`}).join('')
     ||`<div class="empty"><b>${q?'Nessuna persona trovata':tab==='done'?'Ancora niente di saldato':out()?'Nessun debito aperto':'Nessun prestito da riavere'}</b>${q?'Prova con un altro nome.':tab==='done'?'Quello che viene restituito del tutto finisce qui.':out()?'Quando qualcuno ti presta dei soldi, tocca «Nuovo debito» e segnalo subito.':'Quando presti dei soldi, tocca «Nuovo prestito» e segnalo subito.'}</div>`;
 }
+const calUrl=(t,d,rule)=>{const e=D(d);e.setDate(e.getDate()+1);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+d.replace(/-/g,'')+'/'+iso(e).replace(/-/g,'')+(rule?'&recur='+encodeURIComponent('RRULE:'+rule):'')};
+// Evento ripetuto per le rate ancora da pagare; a fine mese (29-31) usa l'ultimo giorno possibile.
+const planCal=l=>{const a=rates(l).filter(x=>x.left>0&&x.due>=today());if(!a.length)return '';
+  const g=D(l.plan.first).getDate(),m=l.plan.every==='m',by=m&&g>28?';BYMONTHDAY='+Array.from({length:g-27},(_,i)=>28+i).join(',')+';BYSETPOS=-1':'';
+  return calUrl((l.dir==='out'?'Pagare la rata a ':'Rata da ricevere da ')+l.who+' '+eur(a[0].amt),a[0].due,`FREQ=${m?'MONTHLY':'WEEKLY'};COUNT=${a.length}${by}`)};
+// Riga in elenco per chi ha solo prestiti a rate: inizio e rate pagate.
+const rateTxt=o=>{const a=o.flatMap(rates),f=o.map(l=>rates(l)[0].due).sort()[0];return `Inizio rate: ${day(f)}. Pagate ${a.filter(x=>!x.left).length} di ${a.length}`};
+// Cronologia: per ogni pagamento, quali rate ha chiuso e se era in orario.
+const hist=l=>{let t=0,c=0;const rs=rates(l).map(x=>({...x,to:t+=x.amt}));
+  return [...l.pays].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(p=>{const a=c;c+=p.amt;
+    const k=rs.filter(x=>x.to>a&&x.to<=c),h=rs.find(x=>x.to>c&&x.to-x.amt<c),z=k.at(-1),n=k.length===1?Math.round((D(p.date)-D(z.due))/864e5):0;
+    const name=[k.length>1?`Rate ${k[0].i}-${z.i}`:z?'Rata '+z.i:'',h?(z?'acconto':'Acconto')+' rata '+h.i:''].filter(Boolean).join(', ');
+    return {...p,name,when:(!k.length?'Versato':(l.dir==='out'?'Pagat':'Ricevut')+(k.length>1?'e':'a'))+' il '+day(p.date)+(k.length!==1?'':n>0?`, ${n===1?'1 giorno':n+' giorni'} di ritardo`:', in orario')}}).reverse()};
+const planBox=l=>{const h=hist(l),a=rates(l).filter(x=>x.left),
+  row=x=>`<div class="pay"><span><strong style="color:var(--ink)">${x.name}</strong><small>${x.when}</small></span><strong style="color:var(--ink)">${eur(x.amt)}</strong></div><div class="links" style="margin-top:-6px"><button class="plain" data-a="pdate" data-v="${esc(x.id)}" aria-label="Cambia data, ${x.name}">Cambia data</button><button class="plain" data-a="delpay" data-v="${esc(l.id)}" data-p="${esc(x.id)}" aria-label="Togli ${x.name}">Togli</button></div>`;
+  return `<h3>${l.dir==='out'?'Rate pagate':'Rate ricevute'}</h3>${h.length?h.slice(0,5).map(row).join('')+(h.length>5?`<details><summary>Mostra le altre (${h.length-5})</summary>${h.slice(5).map(row).join('')}</details>`:''):'<small>Ancora nessuna.</small>'}
+${a.length?`<details><summary>${l.dir==='out'?'Rate da pagare':'Rate da ricevere'} (${a.length})</summary>${a.map(x=>{const lt=x.due<today();return `<div class="rt ${lt?'late':''}"><span>${x.i}. ${day(x.due)}</span><span>${x.left<x.amt?'mancano '+eur(x.left):eur(x.amt)}${lt?', in ritardo':''}</span></div>`}).join('')}</details>`:''}`};
+// Conto «un po' alla volta»: prestiti e restituzioni in ordine di data, con quanto restava.
+const moves=l=>{let t=0;const a=[...l.adds.map(x=>({...x,add:1})),...l.pays].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(b.add||0)-(a.add||0)).map(x=>({...x,rest:t+=x.add?x.amt:-x.amt})).reverse(),o=l.dir==='out';
+  const row=x=>{const n=x.add?o?'Mi ha prestato':'Ho prestato':o?'Ho restituito':'Mi ha restituito';return `<div class="pay"><span><strong style="color:var(--ink)">${n}</strong><small>${day(x.date)}${x.add&&x.note?', '+esc(x.note):''}${x.rest>=0?`. Restavano ${eur(x.rest)}`:''}</small></span><strong style="color:var(--ink);white-space:nowrap">${x.add?'+':'−'} ${eur(x.amt)}</strong></div><div class="links" style="margin-top:-6px"><button class="plain" data-a="${x.add?'addm':'pdate'}" data-v="${esc(x.id)}">${x.add?'Modifica':'Cambia data'}</button>${x.add&&l.adds.length<2?'':`<button class="plain" data-a="${x.add?'deladd':'delpay'}" data-v="${esc(l.id)}" data-p="${esc(x.id)}" aria-label="Togli ${eur(x.amt)}, ${day(x.date)}">Togli</button>`}</div>`};
+  return `<h3>Movimenti</h3>${a.slice(0,6).map(row).join('')}${a.length>6?`<details><summary>Mostra gli altri (${a.length-6})</summary>${a.slice(6).map(row).join('')}</details>`:''}`};
 function person(p){
   const o=p.ls.filter(l=>left(l)>0).sort((a,b)=>a.date<b.date?-1:1);
   $('ttl').textContent=p.who;$('tot').textContent=eur(p.left);
@@ -210,21 +291,26 @@ function person(p){
   if(other)$('sub').textContent+=out()?`. Però ti deve ${eur(other)}`:`. Però tu devi ${eur(other)}`;
   let acts='';
   if(p.left){
-    const msg=`Ciao ${p.who}, ti ricordo i ${eur(p.left)} che ti ho prestato${o.length===1?' il '+day(o[0].date):''}. Quando riesci a restituirmeli? Grazie!`;
-    const nx=o.map(l=>l.due).filter(d=>d&&d>=today()).sort()[0]||plus(1),e=D(nx);e.setDate(e.getDate()+1);
-    const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent((out()?'Restituire a ':'Chiedere a ')+p.who+' '+eur(p.left))+'&dates='+nx.replace(/-/g,'')+'/'+iso(e).replace(/-/g,'');
-    acts=`<div class="acts"><button class="main" data-a="payall" data-v="${esc(p.who)}">${out()?'Ho restituito':'Ha restituito'}</button>${out()?'':`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(msg))}">Ricorda su WhatsApp</a>`}<a class="btn" target="_blank" rel="noopener" href="${esc(cal)}">Metti in calendario</a></div>`;
+    const acc=o.length===1&&o[0].adds?o[0]:null,one=o.length===1&&o[0].plan?o[0]:null,x=one&&next(one);
+    const msg=acc?`Ciao ${p.who}, ti faccio il punto: in tutto ti ho prestato ${eur(acc.amt)}, ${back(acc)?`me ne hai restituiti ${eur(back(acc))} e `:''}mancano ${eur(left(acc))}. Fai con calma, un po’ alla volta. Grazie!`:one?`Ciao ${p.who}, ti ricordo ${isLate(one)?`le rate scadute del prestito: sono ${eur(now(one))}`:`la rata di ${eur(x.left)} del ${day(x.due)}`}. Grazie!`:`Ciao ${p.who}, ti ricordo i ${eur(p.left)} che ti ho prestato${o.length===1?' il '+day(o[0].date):''}. Quando riesci a restituirmeli? Grazie!`;
+    const nr=tel[tk(p.who)],wa=`https://wa.me/${nr||''}?text=${encodeURIComponent(msg)}`;
+    const free=o.filter(l=>!l.plan&&!l.adds),nx=free.map(l=>l.due).filter(d=>d&&d>=today()).sort()[0]||plus(1);
+    const cal=calUrl((out()?'Restituire a ':'Chiedere a ')+p.who+' '+eur(free.reduce((s,l)=>s+left(l),0)),nx);
+    acts=`<div class="acts"><button class="main" data-a="payall" data-v="${esc(p.who)}">${out()?'Ho restituito':'Ha restituito'}</button>${out()?'':`${nr?`<a class="btn" target="_blank" rel="noopener" href="${esc(wa)}">Ricorda su WhatsApp</a>`:`<button data-a="tel" data-v="${esc(p.who)}" data-p="${esc(wa)}">Ricorda su WhatsApp</button>`}`}${free.length?`<a class="btn" target="_blank" rel="noopener" href="${esc(cal)}">Metti in calendario</a>`:''}</div>${nr&&!out()?`<div class="links" style="margin-top:6px"><button class="plain" data-a="tel" data-v="${esc(p.who)}" data-p="${esc(wa)}">Cambia numero (+${nr})</button></div>`:''}`;
   }
   const all=[...o,...p.ls.filter(l=>left(l)<=0).sort((a,b)=>a.date<b.date?1:-1)];
-  $('list').innerHTML=acts+all.map(l=>{const r=left(l),b=back(l);return `<section class="loan"><div class="top"><b>${esc(l.note||'Prestito')}</b><b>${eur(l.amt)}</b></div>
-<small>Prestati il ${day(l.date)}</small>${r>0&&l.due?`<small class="${isLate(l)?'late':''}">${dueTxt(l)}</small>`:''}
+  $('list').innerHTML=acts+all.map(l=>{const r=left(l),b=back(l);return `<section class="loan"><div class="top"><b>${l.adds?r?'Conto aperto':'Conto saldato':esc(l.note||'Prestito')}</b><b>${eur(l.amt)}</b></div>
+<small>${l.adds?'Iniziato':'Prestati'} il ${day(l.date)}${l.plan?`. Rate dal ${day(rates(l)[0].due)} al ${day(rates(l).at(-1).due)}${l.plan.skip?.length?`, con ${passo(l,l.plan.skip.length)} di rinvio`:''}`:''}</small>${r>0&&dl(l)?`<small class="${isLate(l)?'late':''}">${dueTxt(l)}</small>`:''}
 <div class="bar"><i style="width:${b/l.amt*100}%"></i></div><small>${r?b?`Restituiti ${eur(b)}, mancano ${eur(r)}`:'Ancora niente restituito':'Saldato'}</small>
-${[...l.pays].sort((a,b)=>a.date<b.date?-1:1).map(x=>`<div class="pay"><span>${day(x.date)}: ${eur(x.amt)}</span><button class="plain" data-a="delpay" data-v="${esc(l.id)}" data-p="${esc(x.id)}" aria-label="Togli la restituzione di ${eur(x.amt)}">Togli</button></div>`).join('')}
-<div class="links">${r?`<button class="plain" data-a="pay" data-v="${esc(l.id)}">Segna restituzione</button>`:''}<button class="plain" data-a="edit" data-v="${esc(l.id)}">Modifica</button><button class="plain" data-a="del" data-v="${esc(l.id)}">Elimina</button></div></section>`}).join('');
+<div class="links">${r?`<button class="plain" data-a="pay" data-v="${esc(l.id)}">${l.plan?out()?'Segna rata pagata':'Segna rata ricevuta':'Segna restituzione'}</button>`:''}${l.adds&&r?`<button class="plain" data-a="more" data-v="${esc(l.id)}">Aggiungi altri soldi</button>`:''}${r&&l.plan&&planCal(l)?`<a class="btn" style="border:0;background:none;padding:10px 8px" target="_blank" rel="noopener" href="${esc(planCal(l))}">Rate in calendario</a>`:''}${r&&l.plan?`<button class="plain" data-a="skip" data-v="${esc(l.id)}">Rimanda rata</button>${l.plan.skip?.length?`<button class="plain" data-a="unskip" data-v="${esc(l.id)}">Togli rinvio</button>`:''}`:''}<button class="plain" data-a="${l.adds?'ren':'edit'}" data-v="${esc(l.id)}">${l.adds?'Cambia nome':'Modifica'}</button><button class="plain" data-a="del" data-v="${esc(l.id)}">Elimina</button></div>
+${l.plan?planBox(l):l.adds?moves(l):[...l.pays].sort((a,b)=>a.date<b.date?-1:1).map(x=>`<div class="pay"><span>${day(x.date)}: ${eur(x.amt)}</span><button class="plain" data-a="delpay" data-v="${esc(l.id)}" data-p="${esc(x.id)}" aria-label="Togli la restituzione di ${eur(x.amt)}">Togli</button></div>`).join('')}</section>`}).join('');
 }
 const target=()=>sheet.kind==='payall'?loans.filter(l=>mine(l)&&same(l.who,sheet.id)&&left(l)>0).sort((a,b)=>a.date<b.date?-1:1):loans.filter(l=>l.id===sheet.id);
 const paintDir=()=>{const d=$('dir').value;$('wl').textContent=d==='out'?'Da chi?':'A chi?';for(const b of document.querySelectorAll('#dseg button'))b.setAttribute('aria-pressed',b.dataset.v===d)};
-function openSheet(kind,id,vals){
+const paintPlan=()=>{const m=$('mode').value==='r';$('pl').hidden=!m;$('dueL').hidden=$('mode').value!=='t';$('flx').hidden=$('mode').value!=='l';for(const b of document.querySelectorAll('#mseg button'))b.setAttribute('aria-pressed',b.dataset.v===$('mode').value);
+  const a=cents($('amt').value),n=+$('n').value,f=$('first').value;if(!m||!a||!okPlan({n,first:f,every:$('every').value})||a<n)return $('sum').textContent='';
+  const q=Math.floor(a/n),z=a-q*(n-1);$('sum').textContent=`${n} rate da ${eur(q)}${z!==q?` (l’ultima ${eur(z)})`:''}, fino al ${day(rates({amt:a,pays:[],plan:keep(sheet.kind==='edit'&&loans.find(l=>l.id===sheet.id),{n,first:f,every:$('every').value})}).at(-1).due)}.`};
+function openSheet(kind,id,vals,url){
   sheet={kind,id};let h='';
   const end=t=>`<p id="err" role="alert"></p><button class="main">${t}</button><button type="button" data-a="close">Annulla</button>`;
   if(kind==='new'||kind==='edit'){
@@ -236,43 +322,112 @@ function openSheet(kind,id,vals){
 ${kind==='new'&&names.length?`<div class="chips">${names.map(n=>`<button type="button" data-a="name" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
 <label>Quanti euro?<input id="amt" class="big" inputmode="decimal" autocomplete="off" value="${l.amt?plain(l.amt):''}" placeholder="0"></label>
 <label>Per cosa? (se vuoi)<input id="note" autocomplete="off" maxlength="80" value="${esc(l.note)}" placeholder="Per esempio: benzina"></label>
-<div class="two"><label>Prestati il<input id="date" type="date" value="${l.date}"></label><label>Da ridare entro<input id="due" type="date" value="${l.due}"></label></div>${end('Salva')}`;
+<div class="two"><label>Prestati il<input id="date" type="date" value="${l.date}"></label><label id="dueL">Da ridare entro<input id="due" type="date" value="${l.due}"></label></div>
+<input type="hidden" id="mode" value="${l.plan?'r':kind==='new'&&cur&&account(cur,side)?'l':'t'}"><div class="seg" id="mseg"><button type="button" data-a="mode" data-v="t">Tutto insieme</button><button type="button" data-a="mode" data-v="r">A rate</button><button type="button" data-a="mode" data-v="l">Un po’ alla volta</button></div>
+<p id="flx" style="font-size:15px;color:var(--soft)">Nessuna scadenza. I soldi prestati alla stessa persona si sommano e ogni restituzione scala dal totale.</p>
+<div id="pl" style="display:grid;gap:14px"><div class="two"><label>Quante rate?<input id="n" inputmode="numeric" autocomplete="off" value="${l.plan?.n||''}" placeholder="6"></label><label>Una rata ogni<select id="every"><option value="m">mese</option><option value="w"${l.plan?.every==='w'?' selected':''}>settimana</option></select></label></div>
+<label>Prima rata il<input id="first" type="date" value="${l.plan?.first||step(today(),1,'m')}"></label><p id="sum"></p></div>${end('Salva')}`;
+  }else if(kind==='settings'){
+    h=`<h2>Impostazioni</h2>
+<div class="set"><b>Blocco con impronta</b><p id="lks"></p><button type="button" id="lk" data-a="lock"></button><p id="smsg" role="status"></p></div>
+<div class="set"><b>Copia di sicurezza</b><p>I prestiti stanno solo su questo telefono. Salva una copia per non perderli.</p><button type="button" data-a="backup">Apri copia di sicurezza</button></div>
+<button type="button" data-a="close">Chiudi</button><p style="text-align:center;font-size:14px;color:var(--soft)">R€member, versione 2</p>`;
   }else if(kind==='backup'){
-    h=`<h2>Copia di sicurezza</h2><p>Copia questo testo e conservalo, per esempio in una nota. Per recuperare i dati, incolla qui il testo salvato e tocca «Ripristina».</p><textarea id="data" aria-label="Dati">${esc(JSON.stringify(loans))}</textarea><button type="button" data-a="copy">Copia il testo</button>${end('Ripristina')}`;
+    h=`<h2>Copia di sicurezza</h2><p>${copy.date?'Ultima copia: '+(days(copy.date)?day(copy.date):'oggi')+'.':'Non hai ancora fatto una copia.'} Il file contiene nomi, cifre e numeri di telefono: mandalo solo a te stesso.</p>
+<button type="button" class="main" data-a="share">Invia la copia</button><button type="button" data-a="download">Salva sul telefono</button><p id="smsg" role="status"></p>
+<div class="set"><b>Recupera una copia</b><p>I prestiti che vedi adesso verranno sostituiti da quelli della copia.</p><label class="btn">Scegli il file<input id="file" type="file" accept=".txt,.json,text/plain,application/json"></label>
+<details id="txt"><summary>Oppure usa il testo</summary><textarea id="data" aria-label="Dati">${esc(pack())}</textarea><button type="button" style="width:100%;margin-top:8px" data-a="copy">Copia il testo</button></details>
+<p id="found" role="status"></p><p id="err" role="alert"></p><button class="main" id="rest" hidden>Ripristina</button></div><button type="button" data-a="close">Chiudi</button>`;
+  }else if(kind==='pdate'){
+    const l=loans.find(l=>l.pays.some(x=>x.id===id)),x=l&&(l.plan?hist(l):l.pays).find(x=>x.id===id);if(!x){sheet=null;return}
+    h=`<h2>${x.name||'Restituzione'}</h2><p>${eur(x.amt)}, ${esc(l.who)}</p><label>${l.dir==='out'?l.plan?'Quando l’hai pagata?':'Quando li hai restituiti?':l.plan?'Quando l’hai ricevuta?':'Quando te li ha restituiti?'}<input id="date" type="date" max="${today()}" value="${x.date}"></label>${end('Salva')}`;
+  }else if(kind==='more'||kind==='addm'){
+    const l=loans.find(l=>kind==='more'?l.id===id:l.adds?.some(x=>x.id===id)),x=kind==='addm'&&l?.adds.find(x=>x.id===id)||{amt:0,note:'',date:today()};if(!l){sheet=null;return}
+    h=`<h2>${kind==='addm'?'Modifica':l.dir==='out'?'Altri soldi da '+esc(l.who):'Altri soldi a '+esc(l.who)}</h2>${kind==='more'?`<p>Adesso mancano ${eur(left(l))}. Questi si aggiungono.</p>`:''}
+<label>Quanti euro?<input id="amt" class="big" inputmode="decimal" autocomplete="off" value="${x.amt?plain(x.amt):''}" placeholder="0"></label>
+<label>Per cosa? (se vuoi)<input id="note" autocomplete="off" maxlength="80" value="${esc(x.note)}" placeholder="Per esempio: benzina"></label>
+<label>Prestati il<input id="date" type="date" value="${x.date}"></label>${end(kind==='more'?'Aggiungi':'Salva')}`;
+  }else if(kind==='ren'){
+    h=`<h2>Cambia nome</h2><label>Nome<input id="who" autocomplete="off" maxlength="40" value="${esc(loans.find(l=>l.id===id)?.who||'')}"></label>${end('Salva')}`;
+  }else if(kind==='tel'){
+    const nr=tel[tk(id)];
+    h=`<h2>Numero di ${esc(id)}</h2><p>Lo scrivi una volta sola: poi si apre subito la chat giusta. Resta solo su questo telefono.</p>
+<label>Numero WhatsApp<input id="nr" type="tel" class="big" autocomplete="off" value="${nr?'+'+nr:''}" placeholder="333 1234567"></label>
+${navigator.contacts?.select&&self===top?'<button type="button" data-a="pick">Prendi dalla rubrica</button>':''}<p id="err" role="alert"></p><button class="main">Salva numero</button>${url?`<a class="btn" target="_blank" rel="noopener" href="${esc(url.replace(/wa\.me\/\d*/,'wa.me/'))}">Scegli il contatto su WhatsApp</a>`:''}${nr?'<button type="button" data-a="deltel">Togli il numero</button>':''}<button type="button" data-a="close">Annulla</button>`;
   }else{
     const ls=target(),r=ls.reduce((s,l)=>s+left(l),0);if(!ls.length){sheet=null;return}
+    const rt=ls.length===1&&ls[0].plan?now(ls[0]):0,fx=ls.length===1&&ls[0].adds,lp=fx&&[...ls[0].pays].sort((a,b)=>a.date<b.date?-1:1).at(-1)?.amt;
     h=`<h2>${out()?'Quanto hai restituito a':'Quanto ha restituito'} ${esc(ls[0].who)}?</h2><p>Mancano ${eur(r)}.${ls.length>1?' Si scala dal prestito più vecchio.':''}</p>
-<label>Euro restituiti<input id="amt" class="big" inputmode="decimal" autocomplete="off" value="${plain(r)}"></label>
-<div class="chips"><button type="button" data-a="fill" data-v="${plain(r)}">Tutto</button><button type="button" data-a="fill" data-v="${plain(Math.ceil(r/2))}">Metà</button></div>
+<label>Euro restituiti<input id="amt" class="big" inputmode="decimal" autocomplete="off" value="${fx?'':plain(rt||r)}" placeholder="0"></label>
+<div class="chips">${rt&&rt<r?`<button type="button" data-a="fill" data-v="${plain(rt)}">${isLate(ls[0])?'Rate scadute':'Rata'} ${eur(rt)}</button>`:''}${lp&&lp<r?`<button type="button" data-a="fill" data-v="${plain(lp)}">Come l’ultima volta, ${eur(lp)}</button>`:''}<button type="button" data-a="fill" data-v="${plain(r)}">Tutto</button><button type="button" data-a="fill" data-v="${plain(Math.ceil(r/2))}">Metà</button></div>
 <label>Quando?<input id="date" type="date" value="${today()}"></label>${end('Salva')}`;
   }
   $('form').innerHTML=h;
   if(vals)for(const k in vals)if($(k))$(k).value=vals[k];
-  if($('dir'))paintDir();
+  if($('dir')){paintDir();paintPlan()}
+  if(kind==='backup'){$('file').onchange=pickFile;$('data').oninput=()=>$('rest').hidden=false}
+  lockTxt();$('sheet').scrollTop=0;
   if(!$('sheet').open)$('sheet').showModal();
   if(kind==='new'&&!vals)$(cur?'amt':'who').focus();
 }
+const moveTel=(w,z)=>{const a=tk(w),b=tk(z);if(a!==b&&tel[a]&&!tel[b])tel[b]=tel[a]};
+// Unisce il prestito l al conto a.
+const join=(a,l)=>{a.adds.push(...(l.adds||[{id:uid(),amt:l.amt,date:l.date,note:l.note}]));a.pays.push(...l.pays);sumUp(a);loans=loans.filter(x=>x!==l)};
+const pickFile=async()=>{const f=$('file').files[0];if(!f)return;$('err').textContent=$('found').textContent='';
+  const t=await f.text(),x=unpack(t);if(!$('data'))return;$('rest').hidden=!x;
+  if(!x)return $('err').textContent='Questo file non è una copia di R€member.';
+  $('data').value=t;$('found').textContent=`Copia trovata: ${x.loans.length===1?'1 prestito':x.loans.length+' prestiti'}. Tocca «Ripristina» per usarla.`;$('rest').scrollIntoView({block:'nearest'})};
+const mkFile=()=>new File([pack()],'remember-copia-'+today()+'.txt',{type:'text/plain'});
+async function share(){
+  if(self!==top)return note('Qui in prova non si può inviare: funzionerà nell’app installata.');
+  const f=mkFile();if(!navigator.canShare?.({files:[f]}))return download();
+  try{await navigator.share({files:[f],title:'Copia di R€member'});copied();note('Copia inviata.')}
+  catch(e){note(e.name==='AbortError'?'Invio annullato: la copia non è stata fatta.':'Invio non riuscito. Prova «Salva sul telefono».')}
+}
+function download(){
+  if(self!==top)return note('Qui in prova non si può salvare: funzionerà nell’app installata.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(mkFile());a.download='remember-copia-'+today()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+  copied();note('Copia salvata nella cartella Download.');
+}
+async function pick(){try{const [c]=await navigator.contacts.select(['tel']);if(c?.tel?.[0]&&$('nr'))$('nr').value=c.tel[0]}catch{}}
 const close=()=>{sheet=null;if($('sheet').open)$('sheet').close()};
-$('sheet').addEventListener('close',()=>sheet=null);
-$('form').addEventListener('submit',e=>{e.preventDefault();if(!sheet)return;
+$('sheet').addEventListener('close',()=>{sheet=null;$('smsg')?.remove()});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!sheet||sheet.kind==='settings')return;
   const bad=t=>{$('err').textContent=t;$('err').scrollIntoView({block:'nearest'})},k=sheet.kind,id=sheet.id;
-  if(k==='backup'){let x;try{x=JSON.parse($('data').value)}catch{}
-    if(!valid(x))return bad('Questo testo non è una copia valida. Incollalo tutto, dall’inizio alla fine.');
-    close();cur=null;return change('Dati ripristinati.',()=>loans=x)}
+  if(k==='backup'){const x=unpack($('data').value);
+    if(!x)return bad('Questo testo non è una copia valida. Incollalo tutto, dall’inizio alla fine.');
+    close();cur=null;return change('Dati ripristinati.',()=>{loans=x.loans;tel=x.tel})}
+  if(k==='ren'){const w=$('who').value.trim(),l=loans.find(l=>l.id===id);if(!w)return bad('Scrivi il nome della persona.');
+    const a=account(w,l.dir||'in',id);close();return change(a?'Conti uniti.':'Nome cambiato.',()=>{moveTel(l.who,w);cur=w;if(a&&left(l)>0){cur=a.who;join(a,l)}else l.who=w})}
+  if(k==='more'||k==='addm'){const v=cents($('amt').value),d=$('date').value,n=$('note').value.trim(),l=loans.find(l=>k==='more'?l.id===id:l.adds?.some(x=>x.id===id));
+    if(!v)return bad('Scrivi la cifra, per esempio 50 oppure 12,50.');if(!d)return bad('Scegli il giorno del prestito.');
+    const x=l.adds.find(x=>x.id===id);if(x&&l.amt-x.amt+v<back(l))return bad('Già restituiti '+eur(back(l))+': la cifra non può essere più bassa.');
+    close();return change(x?'Modifica salvata.':`Aggiunti ${eur(v)}.`,()=>{if(x)Object.assign(x,{amt:v,date:d,note:n});else l.adds.push({id:uid(),amt:v,date:d,note:n});sumUp(l)})}
+  if(k==='pdate'){const d=$('date').value;if(!d)return bad('Scegli il giorno.');if(d>today())return bad('Questo giorno deve ancora arrivare.');
+    close();return change('Data cambiata: '+day(d)+'.',()=>{for(const l of loans)for(const x of l.pays)if(x.id===id)x.date=d})}
+  if(k==='tel'){const n=phone($('nr').value);if(!n)return bad('Numero non valido. Se è estero, scrivi anche il prefisso, per esempio +44.');
+    close();return change('Numero salvato. Ora tocca «Ricorda su WhatsApp».',()=>tel[tk(id)]=n)}
   const amt=cents($('amt').value),date=$('date').value;
   if(k==='new'||k==='edit'){
-    let who=$('who').value.trim();const dir=$('dir').value,due=$('due').value,note=$('note').value.trim();
+    let who=$('who').value.trim();const $mode=$('mode').value,dir=$('dir').value,byRate=$('mode').value==='r',due=byRate?'':$('due').value,plan=byRate?{n:+$('n').value,first:$('first').value,every:$('every').value}:undefined,note=$('note').value.trim();
     if(!who)return bad('Scrivi il nome della persona.');
     if(!amt)return bad('Scrivi la cifra, per esempio 50 oppure 12,50.');
     if(!date)return bad('Scegli il giorno del prestito.');
     if(due&&due<date)return bad('La data di restituzione è prima del prestito.');
+    if(byRate&&!(Number.isInteger(plan.n)&&plan.n>1&&plan.n<=120))return bad('Scrivi quante rate sono, da 2 a 120.');
+    if(byRate&&!plan.first)return bad('Scegli il giorno della prima rata.');
+    if(byRate&&plan.first<date)return bad('La prima rata è prima del prestito.');
+    if(byRate&&amt<plan.n)return bad('Le rate sono troppe per questa cifra.');
     const l=loans.find(x=>x.id===id);
     if(l&&amt<back(l))return bad('Già restituiti '+eur(back(l))+': la cifra non può essere più bassa.');
     who=loans.find(x=>x.id!==id&&!(k==='new'&&x.demo)&&same(x.who,who))?.who||who;
     close();
     change(k==='new'?(dir==='out'?'Debito salvato.':'Prestito salvato.'):'Modifica salvata.',()=>{
-      if(l)Object.assign(l,{who,amt,date,due,note,dir});
-      else{loans=loans.filter(x=>!x.demo);loans.push({id:uid(),who,amt,date,due,note,dir,pays:[]})}
+      const flex=$mode==='l',acc=flex&&account(who,dir,id);
+      if(flex){const n=l||{id:uid(),pays:[]};if(l)moveTel(l.who,who);Object.assign(n,{who,amt,date,due:'',note,dir,plan:undefined});loans=loans.filter(x=>x!==n&&(l||!x.demo));
+        if(acc)join(acc,n);else{n.adds=[{id:uid(),amt,date,note}];sumUp(n);loans.push(n)}}
+      else if(l){moveTel(l.who,who);Object.assign(l,{who,amt,date,due,note,dir,plan:plan&&keep(l,plan)})}
+      else{loans=loans.filter(x=>!x.demo);loans.push({id:uid(),who,amt,date,due,note,dir,plan,pays:[]})}
       side=dir;
       if(cur)cur=who;tab='open';$('q').value=''});
   }else{
@@ -288,7 +443,7 @@ const LK=KEY+'-blocco';let cred=null,locked=false,busy=false,away=0;
 try{cred=localStorage.getItem(LK)}catch{}
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-const lockTxt=()=>$('lk').textContent=cred?'Togli blocco con impronta':'Attiva blocco con impronta';
+const lockTxt=()=>{if(!$('lk'))return;$('lk').textContent=cred?'Togli blocco':'Attiva blocco';$('lks').textContent=cred?'Attivo: serve l’impronta per entrare.':'Non attivo: chi ha il telefono in mano può aprire l’app.'};
 async function verify(){
   const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:un64(cred),transports:['internal']}],userVerification:'required',timeout:60000}});
   if(!(new Uint8Array(a.response.authenticatorData)[32]&4))throw Error('non verificato');
@@ -319,8 +474,8 @@ let wipeStep=0;
 function wipe(){
   if(!wipeStep){wipeStep=1;$('lerr').textContent='Puoi togliere il blocco solo cancellando i prestiti salvati in R€member. Poi li recuperi dalla copia di sicurezza, se ne hai una.';$('wipe').textContent='Cancella i prestiti e togli il blocco';return}
   wipeStep=0;$('wipe').textContent='Non riesci a entrare?';
-  try{localStorage.removeItem(LK);localStorage.removeItem(KEY)}catch{}
-  cred=null;old=null;loans=[];cur=null;locked=false;document.body.classList.remove('locked');$('lock').close();close();lockTxt();render();
+  try{for(const k of[LK,KEY,TK,CK])localStorage.removeItem(k)}catch{}
+  cred=null;old=null;loans=[];tel={};copy={};cur=null;locked=false;document.body.classList.remove('locked');$('lock').close();close();lockTxt();render();
 }
 $('lock').addEventListener('cancel',e=>e.preventDefault());
 $('lock').addEventListener('close',()=>{if(locked)$('lock').showModal()});
@@ -344,19 +499,27 @@ addEventListener('hashchange',()=>{if(location.hash!=='#persona'&&cur){cur=null;
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.v;
   ({home:()=>go(null),side:()=>{side=v;render()},dir:()=>{$('dir').value=v;paintDir()},open:()=>go(v),tab:()=>{tab=v;render()},
-    new:()=>openSheet('new'),edit:()=>openSheet('edit',v),pay:()=>openSheet('pay',v),payall:()=>openSheet('payall',v),backup:()=>openSheet('backup'),lock:toggleLock,unlock,wipe,install,close,
+    new:()=>openSheet('new'),edit:()=>openSheet('edit',v),pay:()=>openSheet('pay',v),pdate:()=>openSheet('pdate',v),payall:()=>openSheet('payall',v),settings:()=>openSheet('settings'),backup:()=>openSheet('backup'),share,download,pick,done:()=>{const l=loans.find(x=>x.id===v),a=now(l),i=next(l)?.i,m=l.plan&&rates(l).filter(x=>x.left>0&&x.due<today()).length>1;
+      change(left(l)===a?'Saldato!':m?`Rate scadute segnate: ${eur(a)}.`:`Rata ${i} segnata oggi, ${day(today())}: ${eur(a)}.`,()=>l.pays.push({id:uid(),amt:a,date:today()}))},
+    skip:()=>{const l=loans.find(x=>x.id===v),i=next(l).i;if((l.plan.skip||[]).length>=120)return;change('',()=>l.plan.skip=[...(l.plan.skip||[]),i-1]);$('tmsg').textContent=`Rata ${i} rimandata al ${day(next(l).due)}. Scalano anche le altre.`},
+    unskip:()=>change('Rinvio tolto.',()=>{const l=loans.find(x=>x.id===v),k=l.plan.skip.slice(0,-1);if(k.length)l.plan.skip=k;else delete l.plan.skip}),
+    more:()=>openSheet('more',v),addm:()=>openSheet('addm',v),ren:()=>openSheet('ren',v),
+    deladd:()=>{const l=loans.find(x=>x.id===v),x=l.adds.find(x=>x.id===b.dataset.p);if(l.amt-x.amt<back(l))return note('Non si può togliere: ti hanno già restituito più di quanto resterebbe.'.replace('ti hanno',l.dir==='out'?'hai':'ti hanno'));
+      change('Prestito tolto dal conto.',()=>{l.adds=l.adds.filter(y=>y!==x);sumUp(l)})},
+    later:()=>setCopy({later:plus(7)}),alldues:()=>{allDues=true;render()},due:()=>{side=b.dataset.p;go(v)},
+    tel:()=>openSheet('tel',v,null,b.dataset.p),deltel:()=>{const w=tk(sheet.id);close();change('Numero tolto.',()=>delete tel[w])},mode:()=>{$('mode').value=v;paintPlan()},lock:toggleLock,unlock,wipe,install,close,
     name:()=>{$('who').value=v;$('amt').focus()},fill:()=>$('amt').value=v,
     clear:()=>{cur=null;change('Esempi tolti.',()=>loans=loans.filter(l=>!l.demo))},
     del:()=>change('Prestito eliminato.',()=>loans=loans.filter(l=>l.id!==v)),
     delpay:()=>change('Restituzione tolta.',()=>{const l=loans.find(x=>x.id===v);l.pays=l.pays.filter(p=>p.id!==b.dataset.p)}),
-    undo:()=>{if(old){loans=JSON.parse(old);old=null;save();render()}$('toast').hidden=true},
-    copy:()=>{const ok=()=>b.textContent='Copiato',no=()=>{$('data').select();b.textContent='Tieni premuto sul testo e copia'};try{navigator.clipboard.writeText($('data').value).then(ok,no)}catch{no()}}
+    undo:()=>{if(old){({loans,tel}=JSON.parse(old));old=null;save();render()}$('toast').hidden=true},
+    copy:()=>{const ok=()=>{b.textContent='Copiato';if($('data').value===pack())copied()},no=()=>{$('data').select();b.textContent='Tieni premuto sul testo e copia'};try{navigator.clipboard.writeText($('data').value).then(ok,no)}catch{no()}}
   })[b.dataset.a]?.()});
-$('q').addEventListener('input',render);
+$('q').addEventListener('input',render);$('form').addEventListener('input',()=>{if($('mode'))paintPlan()});
 lockTxt();if(cred){locked=true;document.body.classList.add('locked');avvioFinito.then(()=>{lock();unlock()})}
-const start=d=>{d=d||{};if(!loans)loans=valid(d.loans)?d.loans:[];cur=d.cur||null;tab=d.tab||'open';side=d.side||'in';$('q').value=d.q||'';render();if(d.sheet)openSheet(d.sheet.kind,d.sheet.id,d.vals)};
+const start=d=>{d=d||{};if(okTel(d.tel))tel=d.tel;if(!loans)loans=valid(d.loans)?d.loans:[];cur=d.cur||null;tab=d.tab||'open';side=d.side||'in';$('q').value=d.q||'';render();if(d.sheet)openSheet(d.sheet.kind,d.sheet.id,d.vals)};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({loans,cur,tab,side,q:$('q').value,sheet,vals:sheet?Object.fromEntries([...$('form').querySelectorAll('input,textarea')].map(i=>[i.id,i.value])):null}));
+hot?.snapshot?.(()=>({loans,tel,cur,tab,side,q:$('q').value,sheet,vals:sheet?Object.fromEntries([...$('form').querySelectorAll('input:not([type=file]),select,textarea')].map(i=>[i.id,i.value])):null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 chiudiAvvio();
 }
